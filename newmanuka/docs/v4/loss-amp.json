@@ -1,0 +1,53 @@
+{
+  "environment": {
+    "device": "cuda",
+    "hardware": "NVIDIA GeForce RTX 4060 Ti",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.14.2",
+    "torch": "2.10.0+cu126",
+    "cuda": "12.6",
+    "threads": 2,
+    "matmul_precision": "highest"
+  },
+  "method": {
+    "reference": "F.linear followed by mean cross-entropy",
+    "optimized": "Chunked linear_ce on the same inputs and targets",
+    "timing": "Alternating forward + backward wall times, synchronized on CUDA, no optimizer",
+    "speedup": "Reference median divided by optimized median",
+    "peak_extra_bytes": "Maximum allocation above the live inputs and other pre-step allocations"
+  },
+  "shapes": {
+    "tokens": 4096,
+    "dim": 640,
+    "vocab": 32000,
+    "chunk_size": 1024
+  },
+  "input_dtype": "torch.float32",
+  "autocast_dtype": "torch.bfloat16",
+  "loss_scale": 1.0,
+  "seed": 42,
+  "warmup": 5,
+  "iterations": 20,
+  "parity": {
+    "reference_loss": 10.499969482421875,
+    "optimized_loss": 10.499990463256836,
+    "abs_loss_error": 2.09808349609375e-05,
+    "hidden_grad_max_abs_error": 5.960464477539062e-07,
+    "hidden_grad_relative_l2_error": 0.005433004389450952,
+    "weight_grad_max_abs_error": 3.816792741417885e-06,
+    "weight_grad_relative_l2_error": 0.0015377297752613322
+  },
+  "reference": {
+    "median_ms": 27.4636,
+    "p90_ms": 29.14843,
+    "peak_allocated_bytes": 1466402304,
+    "peak_extra_bytes": 1356923904
+  },
+  "optimized": {
+    "median_ms": 34.819199999999995,
+    "p90_ms": 35.780370000000005,
+    "peak_allocated_bytes": 447698432,
+    "peak_extra_bytes": 338220032
+  },
+  "speedup": 0.7887487363293816
+}

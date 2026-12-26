@@ -1,0 +1,191 @@
+{
+  "environment": {
+    "device": "cuda",
+    "hardware": "NVIDIA GeForce RTX 4060 Ti",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.14.2",
+    "torch": "2.10.0+cu126",
+    "cuda": "12.6",
+    "threads": 3,
+    "model_dtype": "torch.float32",
+    "matmul_precision": "highest",
+    "native_rms_norm": true
+  },
+  "method": {
+    "decoder": "Same v4 weights and v3 norm settings, unpacked vs packed, including vocabulary head",
+    "memory": "v3 forward + cross-entropy + argmax vs v4 stats at unit temperature",
+    "timing": "Alternating paired wall times with CUDA synchronization on GPU",
+    "speedup": "Reference median divided by optimized median"
+  },
+  "config_sha256": "4901949d66e7648ca88e3c2d8720a5c1fbe1f91e6fa976817457006c438ae220",
+  "model_sha256": "fc2d93b598c34f97396b7f00b3f4eba389069e36926ca3071b84750a0d89cda0",
+  "memory_sha256": "1dd8aac3fbc40697e7cc143104064dc6bef5bb88fce0cb80264cd06b15c2a63e",
+  "shapes": {
+    "vocab_size": 32000,
+    "d_model": 640,
+    "n_layers": 12,
+    "n_heads": 10,
+    "max_len": 512
+  },
+  "seed": 42,
+  "warmup": 10,
+  "iterations": 50,
+  "cases": {
+    "prefill": {
+      "input_shape": [
+        1,
+        32
+      ],
+      "cached_tokens": 0,
+      "projected_tokens": 1,
+      "max_abs_hidden_error": 1.5422701835632324e-06,
+      "max_abs_logit_error": 2.86102294921875e-06,
+      "top1_mismatches": 0,
+      "max_abs_cache_error": 3.0994415283203125e-06,
+      "reference": {
+        "median_ms": 15.70715,
+        "p90_ms": 20.478630000000003
+      },
+      "optimized": {
+        "median_ms": 14.323599999999999,
+        "p90_ms": 18.62098
+      },
+      "speedup": 1.0965923371219526,
+      "optimized_faster_fraction": 0.78
+    },
+    "decode_early_1": {
+      "input_shape": [
+        1,
+        1
+      ],
+      "cached_tokens": 32,
+      "projected_tokens": 1,
+      "max_abs_hidden_error": 1.6689300537109375e-06,
+      "max_abs_logit_error": 2.384185791015625e-06,
+      "top1_mismatches": 0,
+      "max_abs_cache_error": 1.6987323760986328e-06,
+      "reference": {
+        "median_ms": 12.096,
+        "p90_ms": 15.305510000000002
+      },
+      "optimized": {
+        "median_ms": 9.7259,
+        "p90_ms": 13.28595
+      },
+      "speedup": 1.2436895300177877,
+      "optimized_faster_fraction": 0.86
+    },
+    "decode_late_1": {
+      "input_shape": [
+        1,
+        1
+      ],
+      "cached_tokens": 511,
+      "projected_tokens": 1,
+      "max_abs_hidden_error": 1.430511474609375e-06,
+      "max_abs_logit_error": 2.384185791015625e-06,
+      "top1_mismatches": 0,
+      "max_abs_cache_error": 1.6689300537109375e-06,
+      "reference": {
+        "median_ms": 11.1967,
+        "p90_ms": 14.188180000000001
+      },
+      "optimized": {
+        "median_ms": 9.2181,
+        "p90_ms": 11.880329999999999
+      },
+      "speedup": 1.2146429307557958,
+      "optimized_faster_fraction": 0.92
+    },
+    "decode_early_4": {
+      "input_shape": [
+        4,
+        1
+      ],
+      "cached_tokens": 32,
+      "projected_tokens": 4,
+      "max_abs_hidden_error": 0.0,
+      "max_abs_logit_error": 0.0,
+      "top1_mismatches": 0,
+      "max_abs_cache_error": 0.0,
+      "reference": {
+        "median_ms": 12.15655,
+        "p90_ms": 15.56907
+      },
+      "optimized": {
+        "median_ms": 10.2575,
+        "p90_ms": 16.61442
+      },
+      "speedup": 1.1851377041189373,
+      "optimized_faster_fraction": 0.72
+    },
+    "decode_late_4": {
+      "input_shape": [
+        4,
+        1
+      ],
+      "cached_tokens": 511,
+      "projected_tokens": 4,
+      "max_abs_hidden_error": 0.0,
+      "max_abs_logit_error": 0.0,
+      "top1_mismatches": 0,
+      "max_abs_cache_error": 0.0,
+      "reference": {
+        "median_ms": 14.624,
+        "p90_ms": 19.0003
+      },
+      "optimized": {
+        "median_ms": 12.311150000000001,
+        "p90_ms": 15.61697
+      },
+      "speedup": 1.1878662838158904,
+      "optimized_faster_fraction": 0.8
+    },
+    "batch": {
+      "input_shape": [
+        32,
+        32
+      ],
+      "cached_tokens": 0,
+      "projected_tokens": 512,
+      "max_abs_hidden_error": 4.0531158447265625e-06,
+      "max_abs_logit_error": 1.049041748046875e-05,
+      "top1_mismatches": 0,
+      "reference": {
+        "median_ms": 18.784,
+        "p90_ms": 20.31312
+      },
+      "optimized": {
+        "median_ms": 18.44195,
+        "p90_ms": 19.69114
+      },
+      "speedup": 1.018547387884687,
+      "optimized_faster_fraction": 0.66
+    },
+    "memory_stats": {
+      "temperature": 1.0,
+      "synthetic_targets": "Alternating reference top-1 tokens and seeded misses",
+      "queries": 512,
+      "key_shape": [
+        79265,
+        128
+      ],
+      "key_dtype": "torch.float16",
+      "max_abs_nll_error": 9.5367431640625e-07,
+      "reference_hit_ratio": 0.5,
+      "optimized_hit_ratio": 0.5,
+      "hit_ratio_delta": 0.0,
+      "hit_mismatches": 0,
+      "reference": {
+        "median_ms": 12.72805,
+        "p90_ms": 13.67539
+      },
+      "optimized": {
+        "median_ms": 10.49095,
+        "p90_ms": 11.23473
+      },
+      "speedup": 1.2132409362355172,
+      "optimized_faster_fraction": 1.0
+    }
+  }
+}

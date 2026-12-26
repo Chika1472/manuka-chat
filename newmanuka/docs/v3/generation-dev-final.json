@@ -1,0 +1,77 @@
+{
+  "split": "dev",
+  "prompts": 200,
+  "prompt_seed": 962,
+  "max_new_tokens": 42,
+  "device": "cpu",
+  "threads": 4,
+  "manifest_sha256": "4c608293a71930f2801e5abfe5b5c5360601c9dd8bf7070f2076570004b1854d",
+  "model_sha256": {
+    "control": "8aad7c597e9bbaadd25739be382fe75ec4b4a0291fbae42396328aa988d1f83b",
+    "v3": "9308c2117e4e8c888fe23a96e26ab37e0248c80aa8f03016cf501a4e8552dd9f"
+  },
+  "memory": {
+    "control": true,
+    "v3": true
+  },
+  "memory_sha256": {
+    "control": "466a37fc74fa51939c8006766f6bd6c467225f05e8ca22e9f11a4c6eb5c6e10f",
+    "v3": "b06d6ca1da2a99d95099bf5f373b804b3e148d784a63e6d2a3b207a30f81e5b1"
+  },
+  "scores": {
+    "control_single": {
+      "reference_character_rouge_l": 0.19158185929865057,
+      "high_prompt_overlap_count": 6,
+      "empty_count": 0,
+      "mean_tokens": 6.935,
+      "median_ms": 146.096349999425
+    },
+    "control_ranked": {
+      "reference_character_rouge_l": 0.20551974283135327,
+      "high_prompt_overlap_count": 1,
+      "empty_count": 0,
+      "mean_tokens": 6.655,
+      "median_ms": 366.6610500004026
+    },
+    "v3_single": {
+      "reference_character_rouge_l": 0.19422538178601537,
+      "high_prompt_overlap_count": 5,
+      "empty_count": 0,
+      "mean_tokens": 6.825,
+      "median_ms": 151.6004500008421
+    },
+    "v3_ranked": {
+      "reference_character_rouge_l": 0.20783314969939048,
+      "high_prompt_overlap_count": 2,
+      "empty_count": 0,
+      "mean_tokens": 6.765,
+      "median_ms": 419.3782500005909
+    }
+  },
+  "paired_reference_rouge_l": {
+    "v3_single_minus_control_single": {
+      "prompt_clusters": 199,
+      "difference": 0.0026435224873648053,
+      "ci95": [
+        -0.01247546565492213,
+        0.01784549955116656
+      ]
+    },
+    "v3_ranked_minus_control_ranked": {
+      "prompt_clusters": 199,
+      "difference": 0.0023134068680372172,
+      "ci95": [
+        -0.017935076282507106,
+        0.021947482081175484
+      ]
+    },
+    "v3_ranked_minus_v3_single": {
+      "prompt_clusters": 199,
+      "difference": 0.013607767913375098,
+      "ci95": [
+        -0.004195503984088116,
+        0.03233172151870964
+      ]
+    }
+  }
+}

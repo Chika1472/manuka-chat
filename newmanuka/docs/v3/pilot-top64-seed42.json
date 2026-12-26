@@ -1,0 +1,35 @@
+{
+  "split": "dev",
+  "prompts": 200,
+  "prompt_seed": 962,
+  "max_new_tokens": 42,
+  "device": "cpu",
+  "threads": 4,
+  "memory": {
+    "control": true,
+    "v3": true
+  },
+  "scores": {
+    "control": {
+      "reference_character_rouge_l": 0.18610572971161357,
+      "high_prompt_overlap_count": 3,
+      "empty_count": 0,
+      "mean_tokens": 6.81,
+      "median_ms": 146.10274999722606
+    },
+    "v3_single": {
+      "reference_character_rouge_l": 0.18892491422716848,
+      "high_prompt_overlap_count": 6,
+      "empty_count": 0,
+      "mean_tokens": 6.96,
+      "median_ms": 147.91560000594473
+    },
+    "v3_ranked": {
+      "reference_character_rouge_l": 0.20174521515555982,
+      "high_prompt_overlap_count": 3,
+      "empty_count": 0,
+      "mean_tokens": 6.765,
+      "median_ms": 471.88844999618595
+    }
+  }
+}

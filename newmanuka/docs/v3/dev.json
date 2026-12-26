@@ -1,0 +1,158 @@
+{
+  "split": "dev",
+  "choices": 4,
+  "distractor_seed": 73,
+  "manifest_sha256": "4c608293a71930f2801e5abfe5b5c5360601c9dd8bf7070f2076570004b1854d",
+  "model_sha256": {
+    "published": "c4a9b2064eae1ccd8bfe4406eb1587f02af6b3da832b3e2e58689603bdbe6cc1",
+    "control": "8aad7c597e9bbaadd25739be382fe75ec4b4a0291fbae42396328aa988d1f83b",
+    "v3": "9308c2117e4e8c888fe23a96e26ab37e0248c80aa8f03016cf501a4e8552dd9f"
+  },
+  "scores": {
+    "published": {
+      "pairs": 1167,
+      "response_tokens": 9959,
+      "nll": 4.440834245195428,
+      "perplexity": 84.84569427001536,
+      "token_accuracy": 0.29832312481172807,
+      "answers_likelihood": 0.33076263924592975,
+      "answers_pmi": 0.5415595544130248,
+      "answers_normalized": 0.5398457583547558,
+      "prompts_likelihood": 0.5681233933161953,
+      "prompts_pmi": 0.5681233933161953,
+      "prompts_normalized": 0.5681233933161953
+    },
+    "control": {
+      "pairs": 1167,
+      "response_tokens": 9959,
+      "nll": 3.0047033987844145,
+      "perplexity": 20.180229727581235,
+      "token_accuracy": 0.473943166984637,
+      "answers_likelihood": 0.3607540702656384,
+      "answers_pmi": 0.6161096829477292,
+      "answers_normalized": 0.6169665809768637,
+      "prompts_likelihood": 0.6726649528706083,
+      "prompts_pmi": 0.6726649528706083,
+      "prompts_normalized": 0.6726649528706083
+    },
+    "v3": {
+      "pairs": 1167,
+      "response_tokens": 9959,
+      "nll": 2.9961020834133496,
+      "perplexity": 20.00739756494909,
+      "token_accuracy": 0.4727382267295913,
+      "answers_likelihood": 0.37017994858611825,
+      "answers_pmi": 0.6126820908311911,
+      "answers_normalized": 0.6126820908311911,
+      "answers_similarity": 0.6409597257926307,
+      "answers_reverse": 0.585261353898886,
+      "answers_combined": 0.6718080548414739,
+      "prompts_likelihood": 0.675235646958012,
+      "prompts_pmi": 0.675235646958012,
+      "prompts_normalized": 0.675235646958012,
+      "prompts_similarity": 0.6341045415595544,
+      "prompts_reverse": 0.5415595544130248,
+      "prompts_combined": 0.6846615252784919
+    },
+    "control_memory": {
+      "pairs": 1167,
+      "response_tokens": 9959,
+      "nll": 2.916131549525824,
+      "perplexity": 18.469699963099064,
+      "token_accuracy": 0.48277939552163873,
+      "answers_likelihood": 0.3556126820908312,
+      "answers_pmi": 0.6255355612682091,
+      "answers_normalized": 0.6323907455012854,
+      "prompts_likelihood": 0.6932305055698372,
+      "prompts_pmi": 0.6932305055698372,
+      "prompts_normalized": 0.6932305055698372
+    },
+    "v3_memory": {
+      "pairs": 1167,
+      "response_tokens": 9959,
+      "nll": 2.907478262427875,
+      "perplexity": 18.31056585624955,
+      "token_accuracy": 0.4824781604578773,
+      "answers_likelihood": 0.3607540702656384,
+      "answers_pmi": 0.6383890317052271,
+      "answers_normalized": 0.636675235646958,
+      "answers_similarity": 0.6409597257926307,
+      "answers_reverse": 0.585261353898886,
+      "answers_combined": 0.6846615252784919,
+      "prompts_likelihood": 0.7060839760068551,
+      "prompts_pmi": 0.7060839760068551,
+      "prompts_normalized": 0.7060839760068551,
+      "prompts_similarity": 0.6341045415595544,
+      "prompts_reverse": 0.5415595544130248,
+      "prompts_combined": 0.702656383890317
+    }
+  },
+  "paired_v3_minus_control": {
+    "v3": {
+      "answer_clusters": 783,
+      "nll": {
+        "difference": -0.008601315371065251,
+        "ci95": [
+          -0.013873553559561245,
+          -0.0031395206143241495
+        ]
+      },
+      "token_accuracy": {
+        "difference": -0.0012049402550456873,
+        "ci95": [
+          -0.003920513562170142,
+          0.0014597639042042854
+        ]
+      },
+      "answers": {
+        "difference": 0.054841473864610114,
+        "ci95": [
+          0.032756508138879835,
+          0.07640266871816637
+        ]
+      },
+      "prompts": {
+        "difference": 0.011996572407883462,
+        "ci95": [
+          -0.011008087480671848,
+          0.036252347033052176
+        ]
+      }
+    },
+    "v3_memory": {
+      "answer_clusters": 783,
+      "nll": {
+        "difference": -0.008653287097948652,
+        "ci95": [
+          -0.012961399859558114,
+          -0.004109697639977062
+        ]
+      },
+      "token_accuracy": {
+        "difference": -0.0003012350637614218,
+        "ci95": [
+          -0.0028434132405358477,
+          0.002185891858736335
+        ]
+      },
+      "answers": {
+        "difference": 0.05227077977720651,
+        "ci95": [
+          0.028374283092960792,
+          0.07602339181286549
+        ]
+      },
+      "prompts": {
+        "difference": 0.009425878320479864,
+        "ci95": [
+          -0.012308272742768807,
+          0.030567956259699013
+        ]
+      }
+    }
+  },
+  "memory_sha256": {
+    "control": "466a37fc74fa51939c8006766f6bd6c467225f05e8ca22e9f11a4c6eb5c6e10f",
+    "v3": "b06d6ca1da2a99d95099bf5f373b804b3e148d784a63e6d2a3b207a30f81e5b1"
+  }
+}
